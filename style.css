@@ -1,0 +1,234 @@
+:root {
+  --bg: linear-gradient(160deg, #e8f1ff 0%, #eff9f4 100%);
+  --card-bg: #ffffffee;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --focus: #3b82f6;
+  --break: #14b8a6;
+  --border: #dbe4ef;
+  --shadow: 0 18px 45px rgba(31, 41, 55, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(760px, 100%);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 2.2vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+  backdrop-filter: blur(4px);
+}
+
+.card-header {
+  text-align: center;
+}
+
+.card-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.timer-panel {
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.session-label {
+  margin: 0;
+  display: inline-block;
+  justify-self: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.session-label.focus {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.session-label.break {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.motivation-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.timer-display {
+  margin: 0.1rem 0;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.75rem, 8vw, 4.4rem);
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 12px;
+  width: min(520px, 95%);
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #eaf0f7;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--focus), #60a5fa);
+  transition: width 180ms linear, background 250ms ease;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(20, 184, 166, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.primary {
+  background: var(--focus);
+  color: #fff;
+  border-color: transparent;
+}
+
+.tasks-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.tasks-panel h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.15rem;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.task-form input {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.add-task {
+  background: #ecfeff;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  background: #f8fafc;
+  border: 1px solid #e4ebf5;
+  border-radius: 12px;
+  padding: 0.55rem 0.65rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.task-item.active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.task-toggle {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--break);
+}
+
+.task-text {
+  overflow-wrap: anywhere;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+}
+
+@media (max-width: 560px) {
+  .card {
+    border-radius: 18px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-task {
+    width: 100%;
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Timer (Pomodoro Style)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card" aria-label="Focus Timer application">
+        <header class="card-header">
+          <h1>Focus Timer</h1>
+          <p class="subtitle">Pomodoro Style</p>
+        </header>
+
+        <section class="timer-panel">
+          <p id="sessionLabel" class="session-label focus">Focus</p>
+          <p id="motivationText" class="motivation-text">Stay focused 💪</p>
+          <p id="timerDisplay" class="timer-display" aria-live="polite">25:00</p>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+
+          <div class="controls">
+            <button id="startPauseBtn" class="btn primary" type="button">Start</button>
+            <button id="resetBtn" class="btn" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="tasks-panel">
+          <h2>Tasks</h2>
+          <form id="taskForm" class="task-form" autocomplete="off">
+            <input id="taskInput" type="text" maxlength="80" placeholder="Add a task to stay on track..." required />
+            <button class="btn add-task" type="submit">Add</button>
+          </form>
+          <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
